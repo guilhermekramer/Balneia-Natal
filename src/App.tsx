@@ -4,7 +4,9 @@ import styled from 'styled-components';
 import { theme } from './styles/theme';
 import { GlobalStyles } from './styles/GlobalStyles';
 import { Header } from './components/layout/Header';
+import { ViewToggle, ViewMode } from './components/layout/ViewToggle';
 import { MapView } from './components/map/MapView';
+import { BeachListView } from './components/beach/BeachListView';
 import { BeachDetail } from './components/beach/BeachDetail';
 import { BeachHistory } from './components/beach/BeachHistory';
 import { LoadingSpinner } from './components/common/LoadingSpinner';
@@ -38,11 +40,13 @@ const MainContent = styled.main`
 
 function App() {
   const { beaches, loading, error, refetch } = useBeachData();
+  const [viewMode, setViewMode] = useState<ViewMode>('list'); // Default to list view
   const [selectedBeach, setSelectedBeach] = useState<Beach | null>(null);
   const [showHistory, setShowHistory] = useState(false);
 
-  // Kiosk mode: Reset to map view after inactivity
+  // Kiosk mode: Reset to list view (showing closest beach) after inactivity
   useInactivityReset(() => {
+    setViewMode('list');
     setSelectedBeach(null);
     setShowHistory(false);
   });
@@ -65,6 +69,18 @@ function App() {
     setShowHistory(false);
   };
 
+  const handleViewHistoryFromList = (beach: Beach) => {
+    setSelectedBeach(beach);
+    setShowHistory(true);
+  };
+
+  const handleToggleView = (mode: ViewMode) => {
+    setViewMode(mode);
+    // Close detail panels when switching views
+    setSelectedBeach(null);
+    setShowHistory(false);
+  };
+
   return (
     <ThemeProvider theme={theme}>
       <GlobalStyles />
@@ -78,19 +94,36 @@ function App() {
 
           {!loading && !error && beaches.length > 0 && (
             <>
-              <MapView
-                beaches={beaches}
-                selectedBeach={selectedBeach}
-                onBeachSelect={handleBeachSelect}
-              />
+              {/* View Toggle */}
+              <ViewToggle currentView={viewMode} onToggle={handleToggleView} />
 
-              <BeachDetail
-                beach={selectedBeach}
-                isOpen={!!selectedBeach && !showHistory}
-                onClose={handleCloseDetail}
-                onViewHistory={handleViewHistory}
-              />
+              {/* Map View */}
+              {viewMode === 'map' && (
+                <>
+                  <MapView
+                    beaches={beaches}
+                    selectedBeach={selectedBeach}
+                    onBeachSelect={handleBeachSelect}
+                  />
 
+                  <BeachDetail
+                    beach={selectedBeach}
+                    isOpen={!!selectedBeach && !showHistory}
+                    onClose={handleCloseDetail}
+                    onViewHistory={handleViewHistory}
+                  />
+                </>
+              )}
+
+              {/* List View */}
+              {viewMode === 'list' && (
+                <BeachListView
+                  beaches={beaches}
+                  onViewHistory={handleViewHistoryFromList}
+                />
+              )}
+
+              {/* History Panel (shared between both views) */}
               <BeachHistory
                 beach={selectedBeach}
                 isOpen={showHistory}

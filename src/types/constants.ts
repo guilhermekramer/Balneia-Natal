@@ -1,6 +1,6 @@
-// Totem location coordinates
-export const TOTEM_LAT = -5.63518;
-export const TOTEM_LON = -35.4202;
+// Totem location coordinates (Ponte Negra Beach)
+export const TOTEM_LAT = -5.8842;
+export const TOTEM_LON = -35.1712;
 
 // API Configuration
 export const API_BASE_URL = 'https://app.idema.rn.gov.br/balneabilidade';
