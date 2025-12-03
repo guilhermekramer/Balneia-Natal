@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import { CheckCircle2, XCircle, AlertCircle } from 'lucide-react';
 import { Analysis, BeachCondition } from '../../types/beach';
 import { formatDate } from '../../utils/date';
 
@@ -16,7 +17,6 @@ const Card = styled.div<{ $condition: BeachCondition | 'SEM_DADOS' }>`
   padding: ${({ theme }) => theme.spacing.lg};
   border-radius: ${({ theme }) => theme.borderRadius.medium};
   box-shadow: ${({ theme }) => theme.shadows.small};
-  animation: fadeIn 0.3s ease;
 
   @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
     padding: ${({ theme }) => theme.spacing.md};
@@ -110,7 +110,9 @@ export function StatusCard({ analysis }: StatusCardProps) {
     return (
       <Card $condition="SEM_DADOS">
         <Header>
-          <Icon $condition="SEM_DADOS">!</Icon>
+          <Icon $condition="SEM_DADOS">
+            <AlertCircle size={24} />
+          </Icon>
           <StatusInfo>
             <StatusTitle>Sem Dados Disponíveis</StatusTitle>
             <StatusDate>Nenhuma análise recente</StatusDate>
@@ -124,7 +126,7 @@ export function StatusCard({ analysis }: StatusCardProps) {
   }
 
   const condition = analysis.condicao;
-  const icon = condition === 'PRÓPRIA' ? '✓' : '✗';
+  const IconComponent = condition === 'PRÓPRIA' ? CheckCircle2 : XCircle;
   const statusText = condition === 'PRÓPRIA'
     ? 'Própria para Banho'
     : 'Imprópria para Banho';
@@ -132,7 +134,9 @@ export function StatusCard({ analysis }: StatusCardProps) {
   return (
     <Card $condition={condition}>
       <Header>
-        <Icon $condition={condition}>{icon}</Icon>
+        <Icon $condition={condition}>
+          <IconComponent size={24} />
+        </Icon>
         <StatusInfo>
           <StatusTitle>{statusText}</StatusTitle>
           <StatusDate>Análise de {formatDate(analysis.data)}</StatusDate>
