@@ -47,6 +47,15 @@ export const theme = {
     xxlarge: '2.2rem'
   },
 
+  fontSizesCompact: {
+    small: '0.8rem',
+    normal: '0.9rem',
+    medium: '1rem',
+    large: '1.2rem',
+    xlarge: '1.5rem',
+    xxlarge: '1.7rem'
+  },
+
   spacing: {
     xs: '5px',
     sm: '10px',
@@ -54,6 +63,15 @@ export const theme = {
     lg: '20px',
     xl: '30px',
     xxl: '40px'
+  },
+
+  spacingCompact: {
+    xs: '3px',
+    sm: '6px',
+    md: '10px',
+    lg: '12px',
+    xl: '16px',
+    xxl: '24px'
   },
 
   borderRadius: {

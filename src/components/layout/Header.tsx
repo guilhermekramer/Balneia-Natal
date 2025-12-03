@@ -12,6 +12,10 @@ const HeaderContainer = styled.header`
   @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
     padding: ${({ theme }) => theme.spacing.md} ${({ theme }) => theme.spacing.lg};
   }
+
+  @media (max-height: 700px) {
+    padding: ${({ theme }) => theme.spacing.sm} ${({ theme }) => theme.spacing.lg};
+  }
 `;
 
 const HeaderContent = styled.div`
@@ -25,6 +29,10 @@ const HeaderContent = styled.div`
   @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
     flex-direction: column;
     align-items: flex-start;
+    gap: ${({ theme }) => theme.spacing.sm};
+  }
+
+  @media (max-height: 700px) {
     gap: ${({ theme }) => theme.spacing.sm};
   }
 `;
@@ -41,6 +49,11 @@ const Title = styled.h1`
   @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
     font-size: ${({ theme }) => theme.fontSizes.large};
   }
+
+  @media (max-height: 700px) {
+    font-size: ${({ theme }) => theme.fontSizes.xlarge};
+    margin-bottom: ${({ theme }) => theme.spacing.xs};
+  }
 `;
 
 const Subtitle = styled.p`
@@ -50,6 +63,11 @@ const Subtitle = styled.p`
 
   @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
     font-size: ${({ theme }) => theme.fontSizes.small};
+  }
+
+  @media (max-height: 700px) {
+    font-size: ${({ theme }) => theme.fontSizes.small};
+    line-height: 1.2;
   }
 `;
 
@@ -63,6 +81,10 @@ const LogoText = styled.div`
   display: flex;
   flex-direction: column;
   gap: ${({ theme }) => theme.spacing.xs};
+
+  @media (max-height: 700px) {
+    gap: 2px;
+  }
 `;
 
 const Badge = styled.span`

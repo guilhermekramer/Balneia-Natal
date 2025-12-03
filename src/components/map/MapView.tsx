@@ -24,6 +24,10 @@ const MapWrapper = styled.div`
     border-radius: 0;
   }
 
+  @media (max-height: 700px) {
+    height: calc(100vh - 80px);
+  }
+
   .leaflet-container {
     height: 100%;
     width: 100%;
@@ -48,6 +52,11 @@ const MapLegend = styled.div`
     font-size: ${({ theme }) => theme.fontSizes.small};
     min-width: 150px;
     padding: ${({ theme }) => theme.spacing.sm};
+  }
+
+  @media (max-height: 700px) {
+    padding: ${({ theme }) => theme.spacing.sm};
+    bottom: ${({ theme }) => theme.spacing.sm};
   }
 `;
 
@@ -94,6 +103,11 @@ const BeachCount = styled.div`
     right: ${({ theme }) => theme.spacing.sm};
     padding: ${({ theme }) => theme.spacing.sm} ${({ theme }) => theme.spacing.md};
     font-size: ${({ theme }) => theme.fontSizes.small};
+  }
+
+  @media (max-height: 700px) {
+    padding: ${({ theme }) => theme.spacing.sm} ${({ theme }) => theme.spacing.md};
+    top: ${({ theme }) => theme.spacing.sm};
   }
 `;
 

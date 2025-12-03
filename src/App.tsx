@@ -36,6 +36,10 @@ const MainContent = styled.main`
   @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
     padding: ${({ theme }) => theme.spacing.sm};
   }
+
+  @media (max-height: 700px) {
+    padding: ${({ theme }) => theme.spacing.sm} ${({ theme }) => theme.spacing.md};
+  }
 `;
 
 function App() {

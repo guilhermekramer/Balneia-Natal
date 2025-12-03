@@ -25,6 +25,12 @@ const HistoryPanel = styled.div<{ $isOpen: boolean }>`
     max-width: 100%;
     right: ${({ $isOpen }) => ($isOpen ? '0' : '-100%')};
   }
+
+  @media (max-height: 700px) {
+    top: 80px;
+    height: calc(100vh - 80px);
+    width: 420px;
+  }
 `;
 
 const PanelHeader = styled.div`
@@ -34,6 +40,10 @@ const PanelHeader = styled.div`
   position: sticky;
   top: 0;
   z-index: 1;
+
+  @media (max-height: 700px) {
+    padding: ${({ theme }) => theme.spacing.md} ${({ theme }) => theme.spacing.lg};
+  }
 `;
 
 const CloseButton = styled.button`
@@ -61,6 +71,10 @@ const Title = styled.h2`
   font-size: ${({ theme }) => theme.fontSizes.xlarge};
   margin: 0 40px 0 0;
   font-weight: bold;
+
+  @media (max-height: 700px) {
+    font-size: ${({ theme }) => theme.fontSizes.large};
+  }
 `;
 
 const Subtitle = styled.p`
@@ -73,6 +87,10 @@ const PanelContent = styled.div`
   padding: ${({ theme }) => theme.spacing.lg};
   flex: 1;
   overflow-y: auto;
+
+  @media (max-height: 700px) {
+    padding: ${({ theme }) => theme.spacing.md};
+  }
 `;
 
 const Timeline = styled.div`
@@ -88,6 +106,10 @@ const Timeline = styled.div`
     width: 2px;
     background: ${({ theme }) => theme.colors.border};
   }
+
+  @media (max-height: 700px) {
+    padding-left: ${({ theme }) => theme.spacing.md};
+  }
 `;
 
 const TimelineItem = styled.div`
@@ -98,6 +120,11 @@ const TimelineItem = styled.div`
   &:last-child {
     padding-bottom: 0;
     margin-bottom: 0;
+  }
+
+  @media (max-height: 700px) {
+    padding-bottom: ${({ theme }) => theme.spacing.md};
+    margin-bottom: ${({ theme }) => theme.spacing.md};
   }
 `;
 
@@ -124,6 +151,10 @@ const AnalysisCard = styled.div<{ $condition: 'PRÓPRIA' | 'IMPRÓPRIA' }>`
   padding: ${({ theme }) => theme.spacing.md};
   border-radius: ${({ theme }) => theme.borderRadius.medium};
   box-shadow: ${({ theme }) => theme.shadows.small};
+
+  @media (max-height: 700px) {
+    padding: ${({ theme }) => theme.spacing.sm};
+  }
 `;
 
 const AnalysisDate = styled.div`
@@ -149,6 +180,11 @@ const AnalysisDetails = styled.div`
   gap: ${({ theme }) => theme.spacing.xs};
   font-size: ${({ theme }) => theme.fontSizes.small};
   margin-top: ${({ theme }) => theme.spacing.sm};
+
+  @media (max-height: 700px) {
+    gap: ${({ theme }) => theme.spacing.xs};
+    margin-top: ${({ theme }) => theme.spacing.xs};
+  }
 `;
 
 const DetailRow = styled.div`
@@ -170,6 +206,11 @@ const Summary = styled.div`
   padding: ${({ theme }) => theme.spacing.md};
   border-radius: ${({ theme }) => theme.borderRadius.medium};
   margin-bottom: ${({ theme }) => theme.spacing.lg};
+
+  @media (max-height: 700px) {
+    padding: ${({ theme }) => theme.spacing.sm};
+    margin-bottom: ${({ theme }) => theme.spacing.md};
+  }
 `;
 
 const SummaryTitle = styled.h3`

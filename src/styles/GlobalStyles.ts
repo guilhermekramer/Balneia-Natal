@@ -120,4 +120,22 @@ export const GlobalStyles = createGlobalStyle`
       display: none !important;
     }
   }
+
+  /* Height optimizations for 1024x600 */
+  @media (max-height: 700px) {
+    body {
+      line-height: 1.4;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      line-height: 1.1;
+    }
+  }
+
+  @media (max-height: 650px) {
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+  }
 `;

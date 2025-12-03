@@ -21,6 +21,10 @@ const Card = styled.div<{ $condition: BeachCondition | 'SEM_DADOS' }>`
   @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
     padding: ${({ theme }) => theme.spacing.md};
   }
+
+  @media (max-height: 700px) {
+    padding: ${({ theme }) => theme.spacing.md};
+  }
 `;
 
 const Header = styled.div`
@@ -28,6 +32,11 @@ const Header = styled.div`
   align-items: center;
   gap: ${({ theme }) => theme.spacing.md};
   margin-bottom: ${({ theme }) => theme.spacing.md};
+
+  @media (max-height: 700px) {
+    gap: ${({ theme }) => theme.spacing.sm};
+    margin-bottom: ${({ theme }) => theme.spacing.sm};
+  }
 `;
 
 const Icon = styled.div<{ $condition: BeachCondition | 'SEM_DADOS' }>`
@@ -57,6 +66,11 @@ const StatusTitle = styled.h3`
   font-weight: bold;
   margin: 0 0 ${({ theme }) => theme.spacing.xs} 0;
   color: ${({ theme }) => theme.colors.textDark};
+
+  @media (max-height: 700px) {
+    font-size: ${({ theme }) => theme.fontSizes.medium};
+    margin: 0 0 ${({ theme }) => theme.spacing.xs} 0;
+  }
 `;
 
 const StatusDate = styled.p`
@@ -71,6 +85,12 @@ const Details = styled.div`
   margin-top: ${({ theme }) => theme.spacing.md};
   padding-top: ${({ theme }) => theme.spacing.md};
   border-top: 1px solid ${({ theme }) => theme.colors.border};
+
+  @media (max-height: 700px) {
+    gap: ${({ theme }) => theme.spacing.xs};
+    margin-top: ${({ theme }) => theme.spacing.sm};
+    padding-top: ${({ theme }) => theme.spacing.sm};
+  }
 `;
 
 const DetailRow = styled.div`

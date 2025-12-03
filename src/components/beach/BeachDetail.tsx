@@ -25,6 +25,12 @@ const DetailPanel = styled.div<{ $isOpen: boolean }>`
     max-width: 100%;
     right: ${({ $isOpen }) => ($isOpen ? '0' : '-100%')};
   }
+
+  @media (max-height: 700px) {
+    top: 80px;
+    height: calc(100vh - 80px);
+    width: 380px;
+  }
 `;
 
 const PanelHeader = styled.div`
@@ -34,6 +40,10 @@ const PanelHeader = styled.div`
   position: sticky;
   top: 0;
   z-index: 1;
+
+  @media (max-height: 700px) {
+    padding: ${({ theme }) => theme.spacing.md} ${({ theme }) => theme.spacing.lg};
+  }
 `;
 
 const CloseButton = styled.button`
@@ -61,6 +71,10 @@ const BeachTitle = styled.h2`
   font-size: ${({ theme }) => theme.fontSizes.xlarge};
   margin: 0 40px 0 0;
   font-weight: bold;
+
+  @media (max-height: 700px) {
+    font-size: ${({ theme }) => theme.fontSizes.large};
+  }
 `;
 
 const BeachSubtitle = styled.p`
@@ -73,10 +87,18 @@ const PanelContent = styled.div`
   padding: ${({ theme }) => theme.spacing.lg};
   flex: 1;
   overflow-y: auto;
+
+  @media (max-height: 700px) {
+    padding: ${({ theme }) => theme.spacing.md};
+  }
 `;
 
 const Section = styled.div`
   margin-bottom: ${({ theme }) => theme.spacing.lg};
+
+  @media (max-height: 700px) {
+    margin-bottom: ${({ theme }) => theme.spacing.md};
+  }
 `;
 
 const SectionTitle = styled.h3`
@@ -87,6 +109,11 @@ const SectionTitle = styled.h3`
   display: flex;
   align-items: center;
   gap: ${({ theme }) => theme.spacing.sm};
+
+  @media (max-height: 700px) {
+    font-size: ${({ theme }) => theme.fontSizes.medium};
+    margin: 0 0 ${({ theme }) => theme.spacing.sm} 0;
+  }
 `;
 
 const InfoGrid = styled.div`
@@ -147,6 +174,10 @@ const Divider = styled.hr`
   border: none;
   border-top: 1px solid ${({ theme }) => theme.colors.border};
   margin: ${({ theme }) => theme.spacing.lg} 0;
+
+  @media (max-height: 700px) {
+    margin: ${({ theme }) => theme.spacing.md} 0;
+  }
 `;
 
 interface BeachDetailProps {

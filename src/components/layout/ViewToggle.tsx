@@ -16,6 +16,11 @@ const ToggleContainer = styled.div`
     top: ${({ theme }) => theme.spacing.md};
     right: ${({ theme }) => theme.spacing.md};
   }
+
+  @media (max-height: 700px) {
+    top: ${({ theme }) => theme.spacing.md};
+    right: ${({ theme }) => theme.spacing.md};
+  }
 `;
 
 const ToggleButton = styled.button<{ $isActive: boolean }>`
@@ -47,6 +52,11 @@ const ToggleButton = styled.button<{ $isActive: boolean }>`
   @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
     padding: ${({ theme }) => theme.spacing.sm} ${({ theme }) => theme.spacing.md};
     min-width: 80px;
+    font-size: ${({ theme }) => theme.fontSizes.normal};
+  }
+
+  @media (max-height: 700px) {
+    padding: ${({ theme }) => theme.spacing.sm} ${({ theme }) => theme.spacing.md};
     font-size: ${({ theme }) => theme.fontSizes.normal};
   }
 `;

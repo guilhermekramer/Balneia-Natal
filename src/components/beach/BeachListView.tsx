@@ -15,6 +15,11 @@ const ListView = styled.div`
   @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
     height: calc(100vh - 120px);
   }
+
+  @media (max-height: 700px) {
+    height: calc(100vh - 90px);
+    gap: ${({ theme }) => theme.spacing.sm};
+  }
 `;
 
 const TopBar = styled.div`
@@ -36,13 +41,21 @@ const TopBar = styled.div`
 
 const ContentLayout = styled.div`
   display: grid;
-  grid-template-columns: 350px 1fr;
+  grid-template-columns: 300px 1fr;
   gap: ${({ theme }) => theme.spacing.lg};
   flex: 1;
   min-height: 0;
 
   @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
     grid-template-columns: 1fr;
+  }
+
+  @media (max-height: 700px) {
+    gap: ${({ theme }) => theme.spacing.md};
+  }
+
+  @media (max-height: 700px) and (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    max-height: none;
   }
 `;
 
@@ -214,6 +227,10 @@ const BeachHeader = styled.div`
   background: ${({ theme }) => theme.gradients.blue};
   color: ${({ theme }) => theme.colors.white};
   position: relative;
+
+  @media (max-height: 700px) {
+    padding: ${({ theme }) => theme.spacing.md} ${({ theme }) => theme.spacing.lg};
+  }
 `;
 
 const ClosestBadge = styled.div`
@@ -239,12 +256,21 @@ const BeachName = styled.h2`
   @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
     font-size: ${({ theme }) => theme.fontSizes.xlarge};
   }
+
+  @media (max-height: 700px) {
+    font-size: ${({ theme }) => theme.fontSizes.xlarge};
+    margin: 0 0 ${({ theme }) => theme.spacing.xs} 0;
+  }
 `;
 
 const BeachLocation = styled.p`
   font-size: ${({ theme }) => theme.fontSizes.medium};
   margin: 0;
   color: ${({ theme }) => theme.colors.white};
+
+  @media (max-height: 700px) {
+    font-size: ${({ theme }) => theme.fontSizes.normal};
+  }
 `;
 
 const DistanceBadge = styled.div`
@@ -268,10 +294,18 @@ const BeachContent = styled.div`
   @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
     padding: ${({ theme }) => theme.spacing.md};
   }
+
+  @media (max-height: 700px) {
+    padding: ${({ theme }) => theme.spacing.md} ${({ theme }) => theme.spacing.lg};
+  }
 `;
 
 const Section = styled.div`
   margin-bottom: ${({ theme }) => theme.spacing.xl};
+
+  @media (max-height: 700px) {
+    margin-bottom: ${({ theme }) => theme.spacing.md};
+  }
 `;
 
 const SectionTitle = styled.h3`
@@ -282,6 +316,12 @@ const SectionTitle = styled.h3`
   display: flex;
   align-items: center;
   gap: ${({ theme }) => theme.spacing.sm};
+
+  @media (max-height: 700px) {
+    font-size: ${({ theme }) => theme.fontSizes.medium};
+    margin: 0 0 ${({ theme }) => theme.spacing.sm} 0;
+    gap: ${({ theme }) => theme.spacing.xs};
+  }
 `;
 
 const InfoGrid = styled.div`
@@ -342,6 +382,10 @@ const Divider = styled.hr`
   border: none;
   border-top: 1px solid ${({ theme }) => theme.colors.border};
   margin: ${({ theme }) => theme.spacing.lg} 0;
+
+  @media (max-height: 700px) {
+    margin: ${({ theme }) => theme.spacing.md} 0;
+  }
 `;
 
 interface BeachListViewProps {
