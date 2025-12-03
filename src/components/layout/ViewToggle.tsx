@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import { List, Map } from 'lucide-react';
 
 const ToggleContainer = styled.div`
   position: fixed;
@@ -50,13 +51,6 @@ const ToggleButton = styled.button<{ $isActive: boolean }>`
   }
 `;
 
-const Icon = styled.span`
-  font-size: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-`;
-
 export type ViewMode = 'map' | 'list';
 
 interface ViewToggleProps {
@@ -72,7 +66,7 @@ export function ViewToggle({ currentView, onToggle }: ViewToggleProps) {
         onClick={() => onToggle('list')}
         title="Ver como lista"
       >
-        <Icon>📋</Icon>
+        <List size={20} />
         <span>Lista</span>
       </ToggleButton>
       <ToggleButton
@@ -80,7 +74,7 @@ export function ViewToggle({ currentView, onToggle }: ViewToggleProps) {
         onClick={() => onToggle('map')}
         title="Ver no mapa"
       >
-        <Icon>🗺️</Icon>
+        <Map size={20} />
         <span>Mapa</span>
       </ToggleButton>
     </ToggleContainer>

@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import { XCircle } from 'lucide-react';
 
 const ErrorContainer = styled.div`
   display: flex;
@@ -96,7 +97,9 @@ interface ErrorScreenProps {
 export function ErrorScreen({ message, onRetry }: ErrorScreenProps) {
   return (
     <ErrorContainer>
-      <ErrorIcon>✗</ErrorIcon>
+      <ErrorIcon>
+        <XCircle size={40} />
+      </ErrorIcon>
       <ErrorTitle>Erro ao Carregar Dados</ErrorTitle>
       <ErrorMessage>{message}</ErrorMessage>
 

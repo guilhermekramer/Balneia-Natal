@@ -78,6 +78,16 @@ function getMarkerIcon(condition?: 'PRÓPRIA' | 'IMPRÓPRIA', isSelected?: boole
   const scale = isSelected ? 1.2 : 1;
   const size = 30 * scale;
 
+  // SVG icons for each condition
+  let iconSvg = '';
+  if (condition === 'PRÓPRIA') {
+    iconSvg = '<path stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M5 12l4 4L19 6"/>';
+  } else if (condition === 'IMPRÓPRIA') {
+    iconSvg = '<path stroke="white" stroke-width="3" stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/>';
+  } else {
+    iconSvg = '<path stroke="white" stroke-width="3" stroke-linecap="round" d="M12 8v4m0 4h.01"/>';
+  }
+
   return L.divIcon({
     className: 'custom-marker',
     html: `
@@ -87,17 +97,16 @@ function getMarkerIcon(condition?: 'PRÓPRIA' | 'IMPRÓPRIA', isSelected?: boole
         background-color: ${color};
         border: 3px solid white;
         border-radius: 50%;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        box-shadow: 0 4px 12px #cccccc;
         display: flex;
         align-items: center;
         justify-content: center;
-        color: white;
-        font-weight: bold;
-        font-size: ${14 * scale}px;
         transition: all 0.3s ease;
         ${isSelected ? 'transform: scale(1.2); z-index: 1000;' : ''}
       ">
-        ${condition === 'PRÓPRIA' ? '✓' : condition === 'IMPRÓPRIA' ? '✗' : '!'}
+        <svg width="${size * 0.6}" height="${size * 0.6}" viewBox="0 0 24 24" fill="none">
+          ${iconSvg}
+        </svg>
       </div>
     `,
     iconSize: [size, size],
