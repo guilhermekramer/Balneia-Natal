@@ -1,14 +1,11 @@
-import { MapContainer, TileLayer, Circle, Polyline, Popup } from 'react-leaflet';
+import { MapContainer, TileLayer } from 'react-leaflet';
 import styled from 'styled-components';
 import { Beach } from '../../types/beach';
 import {
   MAP_CENTER,
   MAP_DEFAULT_ZOOM,
   MAP_MIN_ZOOM,
-  MAP_MAX_ZOOM,
-  DISTANCE_CIRCLES,
-  TOTEM_LAT,
-  TOTEM_LON
+  MAP_MAX_ZOOM
 } from '../../types/constants';
 import { BeachMarker } from './BeachMarker';
 import { TotemMarker } from './TotemMarker';
@@ -82,7 +79,7 @@ const LegendColor = styled.div<{ $color: string }>`
 const BeachCount = styled.div`
   position: absolute;
   top: ${({ theme }) => theme.spacing.lg};
-  left: ${({ theme }) => theme.spacing.lg};
+  right: ${({ theme }) => theme.spacing.lg};
   background: ${({ theme }) => theme.colors.white};
   padding: ${({ theme }) => theme.spacing.md} ${({ theme }) => theme.spacing.lg};
   border-radius: ${({ theme }) => theme.borderRadius.medium};
@@ -94,7 +91,7 @@ const BeachCount = styled.div`
 
   @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
     top: ${({ theme }) => theme.spacing.sm};
-    left: ${({ theme }) => theme.spacing.sm};
+    right: ${({ theme }) => theme.spacing.sm};
     padding: ${({ theme }) => theme.spacing.sm} ${({ theme }) => theme.spacing.md};
     font-size: ${({ theme }) => theme.fontSizes.small};
   }
@@ -140,62 +137,20 @@ export function MapView({ beaches, selectedBeach, onBeachSelect }: MapViewProps)
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
 
-        {/* Distance circles from totem */}
-        {DISTANCE_CIRCLES.map((radius) => (
-          <Circle
-            key={radius}
-            center={[TOTEM_LAT, TOTEM_LON]}
-            radius={radius}
-            pathOptions={{
-              color: '#3498db',
-              fillColor: '#3498db',
-              fillOpacity: 0.05,
-              weight: 1,
-              opacity: 0.3,
-              dashArray: '5, 5'
-            }}
-          >
-            <Popup>
-              <strong>Raio: {radius / 1000}km</strong>
-              <br />
-              do totem de monitoramento
-            </Popup>
-          </Circle>
-        ))}
-
         {/* Totem marker */}
         <TotemMarker />
 
-        {/* Beach markers and route lines */}
+        {/* Beach markers */}
         {beaches.map((beach) => {
-          // Draw line from totem to beach
-          const beachLat = parseFloat(beach.latitude);
-          const beachLon = parseFloat(beach.longitude);
           const key = `${beach.balneario}-${beach.ponto_nome}`;
 
           return (
-            <div key={key}>
-              {/* Route line */}
-              <Polyline
-                positions={[
-                  [TOTEM_LAT, TOTEM_LON],
-                  [beachLat, beachLon]
-                ]}
-                pathOptions={{
-                  color: '#2980b9',
-                  weight: 2,
-                  opacity: 0.4,
-                  dashArray: '5, 10'
-                }}
-              />
-
-              {/* Beach marker */}
-              <BeachMarker
-                beach={beach}
-                isSelected={selectedBeach?.balneario === beach.balneario}
-                onClick={() => onBeachSelect?.(beach)}
-              />
-            </div>
+            <BeachMarker
+              key={key}
+              beach={beach}
+              isSelected={selectedBeach?.balneario === beach.balneario}
+              onClick={() => onBeachSelect?.(beach)}
+            />
           );
         })}
       </MapContainer>
