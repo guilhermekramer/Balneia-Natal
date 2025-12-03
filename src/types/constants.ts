@@ -2,24 +2,8 @@
 export const TOTEM_LAT = -5.8842;
 export const TOTEM_LON = -35.1712;
 
-// API Configuration
-export const API_BASE_URL = 'https://app.idema.rn.gov.br/balneabilidade';
-
-// CORS Proxy fallbacks
-export const CORS_PROXIES = [
-  'https://corsproxy.io/?',
-  'https://api.allorigins.win/get?url=',
-  'https://api.codetabs.com/v1/proxy?quest=',
-  'https://thingproxy.freeboard.io/fetch/'
-];
-
-// Municipalities to filter
-export const ALLOWED_MUNICIPALITIES = [
-  'Natal',
-  'Parnamirim',
-  'Extremoz',
-  'Ceará-Mirim'
-];
+// Backend API Configuration
+export const BACKEND_API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001/api';
 
 // Cache configuration
 export const CACHE_KEY = 'praias_cache';

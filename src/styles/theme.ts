@@ -23,8 +23,8 @@ export const theme = {
     background: '#f8f9fa',
     white: '#ffffff',
     border: '#dee2e6',
-    shadow: 'rgba(0, 0, 0, 0.1)',
-    shadowDark: 'rgba(0, 0, 0, 0.2)',
+    shadow: '#e0e0e0',
+    shadowDark: '#cccccc',
 
     // Map colors
     mapTotem: '#e74c3c',
@@ -65,18 +65,18 @@ export const theme = {
   },
 
   shadows: {
-    small: '0 2px 8px rgba(0, 0, 0, 0.1)',
-    medium: '0 4px 16px rgba(0, 0, 0, 0.1)',
-    large: '0 8px 32px rgba(0, 0, 0, 0.1)',
-    hover: '0 12px 40px rgba(0, 0, 0, 0.15)'
+    small: '0 2px 8px #e0e0e0',
+    medium: '0 4px 16px #e0e0e0',
+    large: '0 8px 32px #e0e0e0',
+    hover: '0 12px 40px #cccccc'
   },
 
   gradients: {
-    primary: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-    success: 'linear-gradient(135deg, #a8e6cf 0%, #56ab2f 100%)',
-    danger: 'linear-gradient(135deg, #ffa8a8 0%, #f56a6a 100%)',
-    warning: 'linear-gradient(135deg, #fff3cd 0%, #ffc107 100%)',
-    blue: 'linear-gradient(135deg, #667eea 0%, #2980b9 100%)'
+    primary: '#667eea',
+    success: '#a8e6cf',
+    danger: '#ffa8a8',
+    warning: '#fff3cd',
+    blue: '#2980b9'
   },
 
   transitions: {

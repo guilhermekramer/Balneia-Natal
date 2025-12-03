@@ -45,7 +45,7 @@ const Title = styled.h1`
 
 const Subtitle = styled.p`
   font-size: ${({ theme }) => theme.fontSizes.normal};
-  opacity: 0.95;
+  color: ${({ theme }) => theme.colors.white};
   margin: 0;
 
   @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
@@ -66,12 +66,12 @@ const LogoText = styled.div`
 `;
 
 const Badge = styled.span`
-  background: rgba(255, 255, 255, 0.2);
+  background: ${({ theme }) => theme.colors.white};
+  color: ${({ theme }) => theme.colors.primary};
   padding: ${({ theme }) => theme.spacing.xs} ${({ theme }) => theme.spacing.md};
   border-radius: ${({ theme }) => theme.borderRadius.round};
   font-size: ${({ theme }) => theme.fontSizes.small};
   font-weight: 600;
-  backdrop-filter: blur(10px);
 
   @media (max-width: ${({ theme }) => theme.breakpoints.mobile}) {
     display: none;
