@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import styled from 'styled-components';
+import { Waves, MapPin, Ruler, BarChart3, Calendar } from 'lucide-react';
 import { Beach } from '../../types/beach';
 import { StatusCard } from './StatusCard';
 
@@ -206,7 +207,6 @@ const BeachCard = styled.div`
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  animation: fadeIn 0.3s ease;
 `;
 
 const BeachHeader = styled.div`
@@ -220,8 +220,8 @@ const ClosestBadge = styled.div`
   position: absolute;
   top: ${({ theme }) => theme.spacing.md};
   right: ${({ theme }) => theme.spacing.md};
-  background: rgba(255, 255, 255, 0.3);
-  backdrop-filter: blur(10px);
+  background: ${({ theme }) => theme.colors.white};
+  color: ${({ theme }) => theme.colors.primary};
   padding: ${({ theme }) => theme.spacing.xs} ${({ theme }) => theme.spacing.md};
   border-radius: ${({ theme }) => theme.borderRadius.round};
   font-size: ${({ theme }) => theme.fontSizes.small};
@@ -244,14 +244,15 @@ const BeachName = styled.h2`
 const BeachLocation = styled.p`
   font-size: ${({ theme }) => theme.fontSizes.medium};
   margin: 0;
-  opacity: 0.95;
+  color: ${({ theme }) => theme.colors.white};
 `;
 
 const DistanceBadge = styled.div`
   display: inline-flex;
   align-items: center;
   gap: ${({ theme }) => theme.spacing.xs};
-  background: rgba(255, 255, 255, 0.2);
+  background: ${({ theme }) => theme.colors.white};
+  color: ${({ theme }) => theme.colors.primary};
   padding: ${({ theme }) => theme.spacing.xs} ${({ theme }) => theme.spacing.md};
   border-radius: ${({ theme }) => theme.borderRadius.round};
   margin-top: ${({ theme }) => theme.spacing.sm};
@@ -405,7 +406,7 @@ export function BeachListView({ beaches, onViewHistory }: BeachListViewProps) {
         {/* Sidebar with beach list */}
         <Sidebar>
           <SidebarHeader>
-            <span>🏖️</span>
+            <Waves size={20} />
             Praias Monitoradas
           </SidebarHeader>
           <BeachList>
@@ -444,7 +445,7 @@ export function BeachListView({ beaches, onViewHistory }: BeachListViewProps) {
         <BeachHeader>
           {isFirst && (
             <ClosestBadge>
-              <span>📍</span>
+              <MapPin size={16} />
               Mais Próxima
             </ClosestBadge>
           )}
@@ -454,21 +455,28 @@ export function BeachListView({ beaches, onViewHistory }: BeachListViewProps) {
           </BeachLocation>
           {currentBeach.distancia !== undefined && (
             <DistanceBadge>
-              📏 {currentBeach.distancia.toFixed(1)} km do totem
+              <Ruler size={16} style={{ marginRight: '4px' }} />
+              {currentBeach.distancia.toFixed(1)} km do totem
             </DistanceBadge>
           )}
         </BeachHeader>
 
         <BeachContent>
           <Section>
-            <SectionTitle>📊 Condição Atual</SectionTitle>
+            <SectionTitle>
+              <BarChart3 size={20} />
+              Condição Atual
+            </SectionTitle>
             <StatusCard analysis={latestAnalysis} />
           </Section>
 
           <Divider />
 
           <Section>
-            <SectionTitle>📍 Informações da Praia</SectionTitle>
+            <SectionTitle>
+              <MapPin size={20} />
+              Informações da Praia
+            </SectionTitle>
             <InfoGrid>
               <InfoItem>
                 <InfoLabel>Município</InfoLabel>
@@ -499,7 +507,7 @@ export function BeachListView({ beaches, onViewHistory }: BeachListViewProps) {
               <Divider />
               <Section>
                 <HistoryButton onClick={() => onViewHistory(currentBeach)}>
-                  <span>📅</span>
+                  <Calendar size={20} />
                   Ver Histórico de Análises ({currentBeach.analises.length})
                 </HistoryButton>
               </Section>

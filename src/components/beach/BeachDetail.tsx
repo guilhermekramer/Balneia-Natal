@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import { BarChart3, MapPin, Calendar, Info } from 'lucide-react';
 import { Beach } from '../../types/beach';
 import { StatusCard } from './StatusCard';
 
@@ -42,8 +43,8 @@ const CloseButton = styled.button`
   width: 36px;
   height: 36px;
   border-radius: ${({ theme }) => theme.borderRadius.circle};
-  background: rgba(255, 255, 255, 0.2);
-  color: ${({ theme }) => theme.colors.white};
+  background: ${({ theme }) => theme.colors.white};
+  color: ${({ theme }) => theme.colors.primary};
   font-size: 20px;
   display: flex;
   align-items: center;
@@ -51,7 +52,7 @@ const CloseButton = styled.button`
   transition: all ${({ theme }) => theme.transitions.fast};
 
   &:hover {
-    background: rgba(255, 255, 255, 0.3);
+    background: ${({ theme }) => theme.colors.background};
     transform: scale(1.1);
   }
 `;
@@ -65,7 +66,7 @@ const BeachTitle = styled.h2`
 const BeachSubtitle = styled.p`
   font-size: ${({ theme }) => theme.fontSizes.normal};
   margin: ${({ theme }) => theme.spacing.xs} 0 0 0;
-  opacity: 0.95;
+  color: ${({ theme }) => theme.colors.white};
 `;
 
 const PanelContent = styled.div`
@@ -172,14 +173,20 @@ export function BeachDetail({ beach, isOpen, onClose, onViewHistory }: BeachDeta
 
       <PanelContent>
         <Section>
-          <SectionTitle>📊 Condição Atual</SectionTitle>
+          <SectionTitle>
+            <BarChart3 size={20} />
+            Condição Atual
+          </SectionTitle>
           <StatusCard analysis={latestAnalysis} />
         </Section>
 
         <Divider />
 
         <Section>
-          <SectionTitle>📍 Informações da Praia</SectionTitle>
+          <SectionTitle>
+            <MapPin size={20} />
+            Informações da Praia
+          </SectionTitle>
           <InfoGrid>
             <InfoItem>
               <InfoLabel>Município</InfoLabel>
@@ -215,7 +222,7 @@ export function BeachDetail({ beach, isOpen, onClose, onViewHistory }: BeachDeta
             <Divider />
             <Section>
               <HistoryButton onClick={onViewHistory}>
-                <span>📅</span>
+                <Calendar size={20} />
                 Ver Histórico de Análises ({beach.analises.length})
               </HistoryButton>
             </Section>
@@ -225,7 +232,10 @@ export function BeachDetail({ beach, isOpen, onClose, onViewHistory }: BeachDeta
         <Divider />
 
         <Section>
-          <SectionTitle>ℹ️ Sobre a Balneabilidade</SectionTitle>
+          <SectionTitle>
+            <Info size={20} />
+            Sobre a Balneabilidade
+          </SectionTitle>
           <InfoGrid>
             <InfoItem>
               <InfoValue style={{ fontSize: '0.9rem', fontWeight: 400, lineHeight: 1.6 }}>
